@@ -11,13 +11,6 @@ from aiopyronix import (
     ProtocolError,
 )
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-from pytest_homeassistant_custom_component.components.diagnostics import (
-    get_diagnostics_for_config_entry,
-)
 
 from custom_components.pyronix_homecontrol.const import DOMAIN
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntryState
@@ -29,6 +22,11 @@ from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.util import dt as dt_util
 from tests.const import AUTH
 from tests.fake_panel import FakeHTTP, FakeSocket, SequencedHTTP
+from tests.harness import (
+    MockConfigEntry,
+    async_fire_time_changed,
+    get_diagnostics_for_config_entry,
+)
 
 DATA = {
     "areas": {

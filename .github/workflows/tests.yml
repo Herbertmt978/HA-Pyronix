@@ -38,7 +38,11 @@ jobs:
 
       - name: Use the minimum Home Assistant test harness
         if: matrix.harness != ''
-        run: python -m pip install "pytest-homeassistant-custom-component==${{ matrix.harness }}"
+        # Versions before 2026.11 use the community package, which cannot be
+        # installed beside the official one.
+        run: |
+          python -m pip uninstall --yes pytest-homeassistant
+          python -m pip install "pytest-homeassistant-custom-component==${{ matrix.harness }}"
 
       - name: Run Ruff
         run: |
