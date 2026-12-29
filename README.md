@@ -77,10 +77,10 @@ Home Assistant 2026.9 or later is required.
 
 The button opens the Marketplace on Home Assistant 2026.11 and later. On 2026.9 and 2026.10 it opens HACS, which must already be installed.
 
-1. Select the button and confirm your Home Assistant address. If the repository is not listed yet, confirm adding it from the link.
-2. Select **Download**, then restart Home Assistant if asked. HACS always needs a restart; the Marketplace needs one only after an update.
+1. Select the button and confirm your Home Assistant address. You can also open **Settings → Marketplace** (or HACS) and search for **Pyronix HomeControl**.
+2. Select **Install** (**Download** in HACS), then restart Home Assistant if asked. HACS always needs a restart; the Marketplace needs one only after an update.
 
-To add it by hand instead, add `https://github.com/Herbertmt978/HA-Pyronix` as a custom repository with the type **Integration**, then download **Pyronix HomeControl**. Later releases appear as updates, and HACS downloads carry over to the Marketplace when you upgrade Home Assistant.
+Later releases appear as updates, and HACS downloads carry over to the Marketplace when you upgrade Home Assistant.
 
 ### Manual installation
 
@@ -159,7 +159,7 @@ The PyronixCloud client and panel protocol live in the [aiopyronix](https://gith
 
 The tests here use synthetic credentials and a simulated panel. They cover HA services, wrong codes, live updates, connection controls while offline, re-authentication, reconfiguration and diagnostics. They do not arm a real alarm.
 
-`requirements-dev.txt` pins the current Home Assistant test harness. GitHub Actions also runs the suite against Home Assistant 2026.9, the minimum declared in `hacs.json`, checks strict typing with mypy, and validates the repository with the HACS action and Hassfest. Translations live only in `translations/en.json`, as the Marketplace expects for custom integrations.
+`requirements-dev.txt` pins the current Home Assistant test harness. GitHub Actions also runs the suite against Home Assistant 2026.9, the minimum declared in `hacs.json`, checks strict typing with mypy, and validates the repository with the Marketplace validation action and Hassfest. Translations live only in `translations/en.json`, as the Marketplace expects for custom integrations.
 
 This project is available under the [MIT licence](LICENSE). For bugs, use
 [GitHub Issues](https://github.com/Herbertmt978/HA-Pyronix/issues)

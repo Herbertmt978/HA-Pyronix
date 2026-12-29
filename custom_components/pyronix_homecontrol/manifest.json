@@ -8,6 +8,9 @@
     "@Herbertmt978"
   ],
   "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
   "documentation": "https://github.com/Herbertmt978/HA-Pyronix",
   "integration_type": "hub",
   "iot_class": "cloud_push",
